@@ -55,24 +55,8 @@ local M = {
 M.config = function()
     ---@type lint
     local lint         = require("lint")
-    local lua_checker  = require("util.lua_checker")
     local yamllint     = require("util.yamllint")
-    lint.linters_by_ft = {
-        -- Switchable via XXLuaChecker; see util.lua_checker.
-        lua    = lua_checker.linters(),
-        python = { "ruff" },
-        sh     = { "shellcheck" },
-        sql    = { "sqlfluff" },
-        -- shellcheck explicitly doesn't support zsh; shuck is the one
-        -- linter here that understands zsh-specific syntax.
-        zsh      = { "shuck" },
-        yaml     = { "yamllint" },
-        markdown = { "markdownlint-cli2" },
-        -- jsonlint rejects comments, so only plain "json" is linted;
-        -- "jsonc" (tsconfig.json, VSCode settings, etc.) relies on
-        -- jsonls's own diagnostics instead.
-        json = { "jsonlint" },
-    }
+    lint.linters_by_ft = require("spec.nvim-lint.linters_by_ft")
 
     -- sqlfluff refuses to run without a dialect and nvim-lint's built-in
     -- definition doesn't set one; default to sqlite, same as the
