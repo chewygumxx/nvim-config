@@ -176,8 +176,8 @@ describe("plugin.import", function()
         local known = {}
 
         --- Records slug under its "owner/repo" tail, so that a spec
-        --- declaring itself by `url` (`lua/spec/mkdnflow.lua`) counts as
-        --- the same plugin an override names by slug.
+        --- declaring itself by `url` (`lua/spec/nvim-treesitter.lua`)
+        --- counts as the same plugin an override names by slug.
         ---@param slug any Ignored unless it is a string
         ---@return nil
         local record = function(slug)

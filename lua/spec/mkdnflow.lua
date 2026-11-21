@@ -9,12 +9,14 @@
 --
 --
 
+-- https://github.com/jakewvincent/mkdnflow.nvim/blob/main/README.md
+
 ---@module "lazy"
 
 ---@type LazyPluginSpec
 local M = {
-    -- https://github.com/jakewvincent/mkdnflow.nvim/blob/main/README.md
-    url = "https://github.com/jakewvincent/mkdnflow.nvim",
+    "jakewvincent/mkdnflow.nvim",
+
     cond = false, -- Crashes: modules.bib=false leaves mkdnflow.bib as a
     -- boolean, but yaml/init.lua indexes it unconditionally as a table.
     -- Also: path_resolution.fallback = "root" is no longer a valid value
