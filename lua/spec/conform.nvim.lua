@@ -24,9 +24,7 @@ local M = {
     lazy = false,
 
     ---@type conform.setupOpts
-    opts = {
-        formatters = {},
-    },
+    opts = {},
 }
 
 M.opts.format_on_save = {
@@ -36,67 +34,6 @@ M.opts.format_on_save = {
 
 M.opts.formatters_by_ft = require("spec.conform_nvim.formatters_by_ft")
 
--- Unlike prettier's "json" parser, "jsonc" honors `trailingComma` and
--- defaults to "all".
-M.opts.formatters.prettier_jsonc = {
-    inherit = "prettier",
-    append_args = { "--trailing-comma", "none" },
-}
-
--- sqlfluff refuses to run without a dialect, and conform's built-in
--- definition sets require_cwd = true against markers (.sqlfluff,
--- pyproject.toml, etc.) that a fresh SQL file won't have yet; default to
--- sqlite and always run, so a project's own .sqlfluff can still override
--- the dialect later.
-M.opts.formatters.sqlfluff = {
-    append_args = { "--dialect", "sqlite" },
-    require_cwd = false,
-}
-
--- Not bundled with conform.nvim. --dialect is forced rather than relying
--- on shuck's own auto-detection, same rationale as sqlfluff's --dialect
--- above: deterministic regardless of shebang or file extension.
-M.opts.formatters.shuck = {
-    command = "shuck",
-    stdin   = true,
-    cwd     = function(_, ctx)
-        return vim.fs.root(ctx.dirname, { ".shuck.toml", "shuck.toml" })
-    end,
-    args    = function(_, ctx)
-        local ret     = {
-            "format",
-            "-",
-            "--stdin-filename",
-            ctx.filename,
-            "--dialect",
-            "zsh",
-        }
-        local default = {
-            "--indent-style",
-            "space",
-            "--indent-width",
-            "4",
-            "--space-redirects",
-            "--keep-padding",
-            "--switch-case-indent",
-        }
-
-        if not vim.fs.root(ctx.dirname, { ".shuck.toml", "shuck.toml" }) then
-            vim.list_extend(ret, default)
-        end
-
-        return ret
-    end,
-}
-
--- Not bundled with conform.nvim
-M.opts.formatters.luafmt = {
-    command = "luafmt",
-    args    = { "--stdin" },
-    stdin   = true,
-    cwd     = function(_, ctx)
-        return vim.fs.root(ctx.dirname, { ".luafmt.toml", "luafmt.toml" })
-    end,
-}
+M.opts.formatters = require("spec.conform_nvim.formatters")
 
 return M
