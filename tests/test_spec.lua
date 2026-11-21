@@ -94,6 +94,129 @@ describe("spec", function()
     end
 end)
 
+describe("spec fragment", function()
+    ---@type string[]
+    local specs = vim.fn.globpath("lua/spec", "*.lua", true, true)
+
+    ---@type string[]
+    local dirs = {}
+    for name, kind in vim.fs.dir("lua/spec") do
+        if kind == "directory" then
+            table.insert(dirs, "lua/spec/" .. name)
+        end
+    end
+    table.sort(dirs)
+
+    --- Every Lua file a fragment's module could be required from.
+    ---@type string[]
+    local sources = vim.fn.globpath("lua", "**/*.lua", true, true)
+
+    --- The specs a fragment directory belongs to by the naming rule: the
+    --- spec's stem with every `.` replaced by `_`. Exactly one, when the
+    --- directory is well-formed.
+    ---@param dir string A directory under `lua/spec/`
+    ---@return string[] owners
+    local owners = function(dir)
+        local name = vim.fs.basename(dir)
+
+        ---@type string[]
+        local found = {}
+        for _, path in ipairs(specs) do
+            local stem = vim.fn.fnamemodify(path, ":t:r")
+            if stem:gsub("%.", "_") == name then
+                table.insert(found, path)
+            end
+        end
+        return found
+    end
+
+    --- A Lua pattern for module written as a quoted string, either quote,
+    --- so `spec.x.formatters` does not match `spec.x.formatters_by_ft`.
+    ---@param module string
+    ---@return string pattern
+    local quoted = function(module)
+        return "[\"']" .. vim.pesc(module) .. "[\"']"
+    end
+
+    for _, dir in ipairs(dirs) do
+        local name = vim.fs.basename(dir)
+
+        it("pairs " .. name .. " with exactly one spec", function()
+            eq({ dir, #owners(dir) }, { dir, 1 })
+        end)
+
+        it("keeps " .. name .. " flat and free of init.lua", function()
+            -- lazy.nvim imports `lua/spec/<dir>/init.lua` as a spec of its
+            -- own, and nothing here would ever reach a subdirectory
+            ---@type string[]
+            local strays = {}
+            for entry, kind in vim.fs.dir(dir) do
+                if kind ~= "file" or not entry:match("%.lua$")
+                    or entry == "init.lua" then
+                    table.insert(strays, entry)
+                end
+            end
+            table.sort(strays)
+            eq({ dir, strays }, { dir, {} })
+        end)
+
+        ---@type string[]
+        local fragments = vim.fn.globpath(dir, "*.lua", true, true)
+        for _, path in ipairs(fragments) do
+            local stem   = vim.fn.fnamemodify(path, ":t:r")
+            local module = "spec." .. name .. "." .. stem
+
+            it("evaluates " .. module .. " headless", function()
+                -- No plugin is on this suite's runtimepath, so a fragment
+                -- that calls into its plugin at the top level fails here
+                ---@type boolean, any
+                local ok, value = pcall(evaluated, path)
+                local kind      = ok and type(value) or tostring(value)
+                eq(
+                    { path, (kind == "table" or kind == "function") or kind },
+                    { path, true }
+                )
+            end)
+
+            it("is required by its own spec: " .. module, function()
+                local owner = owners(dir)[1] or ""
+                local text  = vim.fn.filereadable(owner) == 1
+                    and table.concat(vim.fn.readfile(owner), "\n")
+                    or ""
+                eq(
+                    { module, text:find(quoted(module)) ~= nil },
+                    { module, true }
+                )
+            end)
+
+            it("is required by nothing else: " .. module, function()
+                local owner = owners(dir)[1]
+
+                ---@type string[]
+                local others = {}
+                for _, file in ipairs(sources) do
+                    if file ~= owner and file ~= path then
+                        local text = table.concat(vim.fn.readfile(file), "\n")
+                        if text:find(quoted(module)) then
+                            table.insert(others, file)
+                        end
+                    end
+                end
+                eq({ module, others }, { module, {} })
+            end)
+        end
+
+        if vim.fn.filereadable(dir .. "/keys.lua") == 1 then
+            it("keeps " .. name .. "'s keys a table genhelp reads", function()
+                -- `scripts/genhelp.lua` reads `spec.keys` only when it is
+                -- a table, so a function there drops out of the help file
+                local spec = evaluated(owners(dir)[1])
+                eq({ dir, type(spec.keys) }, { dir, "table" })
+            end)
+        end
+    end
+end)
+
 describe("plugin.import", function()
     ---@type table<string, any>
     local loaded = package.loaded
