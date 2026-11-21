@@ -1,24 +1,19 @@
 ---
-ctime: 2026-09-26
-mtime: 2026-10-05
 spdx: GPL-3.0-only
-title: CLAUDE.md
+title: AGENTS.md
 description: >-
   The long-form reference for this configuration: why each decision is the way
   it is, and what a given change is likely to break.
-tags:
-  - llm
-  - claude
 ---
 
 <!--
    -
    - ~chewygumxx/nvim-config.git
-   - ::: :/.claude/CLAUDE.md
+   - ::: :/AGENTS.md
    -
    -->
 
-# CLAUDE.md
+# AGENTS.md
 
 Continuously granularly commit as you work. Compose single-line commit messages
 whenever appropriate. If the granular commit does indeed warrant further

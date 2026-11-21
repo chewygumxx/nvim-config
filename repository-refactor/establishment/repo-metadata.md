@@ -13,7 +13,7 @@ tags:
 <!--
    -
    - ~chewygumxx/nvim-config.git
-   - ::: :/.claude/rules/repo-metadata.md
+   - ::: :/repository-refactor/establishment/repo-metadata.md
    -
    -->
 

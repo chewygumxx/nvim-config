@@ -13,7 +13,7 @@ tags:
 <!--
    -
    - ~chewygumxx/nvim-config.git
-   - ::: :/.claude/rules/queries.md
+   - ::: :/repository-refactor/establishment/queries.md
    -
    -->
 

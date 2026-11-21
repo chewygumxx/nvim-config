@@ -13,7 +13,7 @@ tags:
 <!--
    -
    - ~chewygumxx/nvim-config.git
-   - ::: :/.claude/rules/lsp.md
+   - ::: :/repository-refactor/establishment/lsp.md
    -
    -->
 
