@@ -41,36 +41,7 @@ M.opts = {
     words        = { enabled = false },
 }
 
-M.opts.bigfile = {
-    notify      = true,
-    size        = 1024 * 1024, -- 1MB
-    line_length = 1000, -- average line length (minified files)
-
-    -- Enable or disable features when big file detected
-    ---@param ctx {buf: number, ft:string}
-    setup = function(ctx)
-        if vim.fn.exists(":NoMatchParen") ~= 0 then
-            vim.cmd([[NoMatchParen]])
-        end
-
-        require("snacks").util.wo(0, {
-            foldmethod = "manual",
-            statuscolumn = "",
-            conceallevel = 0,
-        })
-
-        vim.b.treesitter             = false
-        vim.b.completion             = false
-        vim.b.minianimate_disable    = true
-        vim.b.minihipatterns_disable = true
-
-        vim.schedule(function()
-            if vim.api.nvim_buf_is_valid(ctx.buf) then
-                vim.bo[ctx.buf].syntax = ctx.ft
-            end
-        end)
-    end,
-}
+M.opts.bigfile = require("spec.snacks_nvim.bigfile")
 -- Enabled only for `util.nex`'s tag multi-select, which needs a picker
 -- that can return several items; `fzf-lua` stays this config's finder.
 -- `ui_select` is off for the same reason: taking over `vim.ui.select`
