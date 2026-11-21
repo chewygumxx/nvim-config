@@ -28,7 +28,7 @@ and CI setup, and no chezmoi involvement.
 Plugins are managed by [lazy.nvim](https://lazy.folke.io), language servers by
 Neovim's native `vim.lsp.config`, and every tool version by
 [mise](https://mise.jdx.dev). The test suite is
-[mini.test](https://github.com/nvim-mini/mini.test), currently 789 cases.
+[mini.test](https://github.com/nvim-mini/mini.test), currently 831 cases.
 
 ## Requirements
 
@@ -64,6 +64,7 @@ lua/autocmd.lua          Augroups and autocommands
 lua/usercmd/             User commands, each delegating to a feature module
 lua/plugin.lua           Which plugins are enabled, disabled, or installed-but-unloaded
 lua/spec/                One lazy.nvim spec per plugin, named for the plugin
+lua/spec/<spec>/         A spec's fragments: its elaborate values, one per file
 lua/util/                Shared helpers: git, headers, WIP snapshots, statusline, ...
 lsp/                     One config per language server (runtimepath convention)
 queries/                 Tree-sitter query overrides and extensions

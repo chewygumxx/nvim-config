@@ -26,6 +26,15 @@
 -- item, so a directory with two broken specs reported one of them per run,
 -- and forty-odd files collapsed into a single dot in the reporter.
 --
+-- A spec's fragments, the modules in a directory beside it such as
+-- `lua/spec/conform_nvim/`, get a block of their own. Nothing else would
+-- reach them: the glob below does not recurse, lazy.nvim never imports a
+-- directory without an `init.lua`, and a fragment is only ever loaded by
+-- its own spec. So the block checks the shape that keeps that true: one
+-- spec per directory, no `init.lua` or subdirectory, every fragment
+-- loadable headless, and every fragment required by its own spec and by
+-- nothing else.
+--
 
 ---@type mini.test
 local MiniTest = require("mini.test")

@@ -68,4 +68,37 @@ default intact. `false` is what replaces a value. `lua/spec/hardtime.nvim.lua`
 is the worked example, and the arrow keys depend on it whenever it is loaded; it
 is elided at present, so what it protects is re-enabling it.
 
+## Fragments
+
+A spec that has outgrown one file moves its elaborate values into fragments,
+modules in a directory beside it named for the spec's stem with every `.`
+turned into `_`: `lua/spec/conform.nvim.lua` keeps its fragments in
+`lua/spec/conform_nvim/`. A fragment supplies one value (a spec field, an
+`opts` key or a `config` step), is named for it, and is required as
+`spec.<dir>.<file>` by its own spec and by nothing else. Whatever two specs
+share belongs in `lua/util/`.
+
+Three facts fix that shape:
+
+- lazy.nvim's `{ import = "spec" }` imports `lua/spec/*.lua` and
+  `lua/spec/<dir>/init.lua`, and skips a directory without one. A fragment
+  directory therefore never holds an `init.lua`, and never a subdirectory.
+- `require` turns `.` into `/`, so `spec.conform.nvim.x` would be looked for
+  under `lua/spec/conform/nvim/`. Hence the `_`.
+- `scripts/genhelp.lua` reads a spec's `keys` only when it is a table once the
+  spec is evaluated. A `keys` fragment is required as the spec is evaluated,
+  never from inside a function, or its mappings drop out of the help file.
+
+A data fragment returns a value: a table, a list, or a function the plugin
+calls later. A setup fragment returns a function that the spec's `config` calls
+with the plugin's module first, for work that needs the plugin loaded. Either
+kind evaluates with no plugin loaded. Require a value `config` uses from inside
+`config`, so it loads when the plugin does; require anything else as the spec
+is evaluated. `tests/test_spec.lua` checks the shape, though not where a
+fragment is required.
+
+Keep short values inline: under about fifteen lines with no function is rarely
+worth a file. The decision and the alternatives it beat are in
+`repository-refactor/spec/2026-11-21-spec-fragments-design.md`.
+
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->
