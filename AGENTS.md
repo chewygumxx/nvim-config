@@ -37,8 +37,7 @@ Anything that is a reason belongs in the narrowest file that can hold it,
 because that is the one that loads only when it matters. **This file is loaded
 into every session and every subagent regardless of relevance, so it holds only
 what is repository-wide and has nowhere narrower to go.** A new reason almost
-never belongs here; `tests/test_claude_assets.lua` caps its length to make that
-mechanical rather than advisory.
+never belongs here.
 
 ## Where the reasons live
 

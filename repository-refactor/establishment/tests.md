@@ -76,9 +76,8 @@ configuration that loads with no module missing. `test_coverage.lua` is the
 coverage registry described above. `test_filetype_modules.lua` drives the
 specialised filetype modules through `filetype.config`, the real dispatcher.
 `test_queries.lua` validates `queries/` at three depths, `test_lockfile.lua`
-checks `lazy-lock.json` against the spec directory, `test_lazy_integration.lua`
-resolves the specs through a real lazy.nvim, and `test_claude_assets.lua` checks
-`.claude/` against the tree its prose names.
+checks `lazy-lock.json` against the spec directory, and
+`test_lazy_integration.lua` resolves the specs through a real lazy.nvim.
 
 **Three files run a second Neovim, for different reasons, and none should be
 turned into an in-process test.** `test_init.lua` is the one that uses
