@@ -16,8 +16,9 @@ description: >-
 
 # Spec fragments
 
-Status: approved approach, awaiting review of this document. It lives here
-pending relocation once the repository's documentation directories are settled.
+Status: approved. It lives here pending relocation once the repository's
+documentation directories are settled. The implementation plan is
+`repository-refactor/plan/2026-11-21-spec-fragments.md`.
 
 ## Intent
 
@@ -120,15 +121,16 @@ lua/spec/conform_nvim/           its fragments
    used. Then either `---@type T` on `local M` closing with `return M`, as the
    spec rule asks of specs, or for a setup fragment a function annotated with
    `---@param` and `---@return nil`. `T` is the type the destination field has
-   in `types/<plugin>.d.lua` (constraint 6). The comments that explain the code
+   in `types/<plugin>.d.lua` (constraint 5). The comments that explain the code
    move with it.
 7. **What stays inline.** Scalars and short tables stay in the spec. As a rule
    of thumb, a value of under about fifteen lines holding no function is not
    worth a file. For this refactor the per-spec lists below are authoritative,
    and the rule of thumb is for later specs.
 
-The two annotation habits in `repository-refactor/establishment/util.md` apply to fragments as they
-do to all Lua here: no inline `--[[@as T]]`, and no multi-line `---@type` shape.
+The two annotation habits in `repository-refactor/establishment/util.md` apply
+to fragments as they do to all Lua here: no inline `--[[@as T]]`, and no
+multi-line `---@type` shape.
 
 ## The split, per spec
 
@@ -203,7 +205,7 @@ directory or fragment, as the existing blocks do:
 
 ## Verification
 
-1. The gates, as the `gates` skill lists them.
+1. The gates, as the Checks table in `README.md` lists them.
 2. A before-and-after comparison of each spec's evaluated table, with function
    values replaced by a placeholder, which must match for every data fragment.
 3. A headless start of the branch's configuration through lazy.nvim that loads
@@ -217,10 +219,9 @@ directory or fragment, as the existing blocks do:
 
 ## Documentation
 
-- `repository-refactor/establishment/spec.md` gains the contract and the reasons it rests on, ie.
-  constraints 1 to 3. This document does not replace it; it records the
-  decision.
-- The `specs` skill's "Adding a spec" checklist gains the fragment items.
+- `repository-refactor/establishment/spec.md` gains the contract and the
+  reasons it rests on, ie. constraints 1 to 3. This document does not replace
+  it; it records the decision.
 - `README.md`'s layout line for `lua/spec/` mentions fragment directories.
 - The header comment of `tests/test_spec.lua` describes the new block.
 
