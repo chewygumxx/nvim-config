@@ -42,23 +42,23 @@ mechanical rather than advisory.
 
 ## Where the reasons live
 
-| Subject                                                    | Where                                              |
-| ---------------------------------------------------------- | -------------------------------------------------- |
-| Lint, format, typecheck and test gates; tool pins; CI jobs | **`gates` skill**                                  |
-| `doc/` and `docs/`, and the two generators that own them   | **`generated-output` skill**                       |
-| Plugins, specs, `lua/plugin.lua`, `lazy-lock.json`         | **`specs` skill** and `.claude/rules/spec.md`      |
-| Anything under `.claude/`: skills, agents, rules, hooks    | **`claude-assets` skill**                          |
-| The repository-notation statusline                         | **`statusline` skill**                             |
-| WIP snapshots onto `refs/wip`                              | **`wip` skill**                                    |
-| Markdown list continuation and the Markdown keymaps        | **`markdown-continuation` skill**                  |
-| Neovim and plugin documentation at the installed version   | **`nvim-help` skill**                              |
-| Workflows, composite actions, how a job reads a pin        | `.claude/rules/github.md`                          |
-| Filetype detection and dispatch                            | `.claude/rules/filetype.md`                        |
-| What belongs in a per-server file                          | `.claude/rules/lsp.md`                             |
-| The shared helpers and their annotation habits             | `.claude/rules/util.md`                            |
-| Writing a test, and what the registry files police         | `.claude/rules/tests.md`                           |
-| Tree-sitter queries and their layout                       | `.claude/rules/queries.md`                         |
-| `scripts/`, `types/`, `snippets/`, `.repo-metadata.jsonc`  | a rule in `.claude/rules/`, loaded on a read there |
+| Subject                                                    | Where                                                                  |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Lint, format, typecheck and test gates; tool pins; CI jobs | **`gates` skill**                                                      |
+| `doc/` and `docs/`, and the two generators that own them   | **`generated-output` skill**                                           |
+| Plugins, specs, `lua/plugin.lua`, `lazy-lock.json`         | **`specs` skill** and `repository-refactor/establishment/spec.md`      |
+| Anything under `.claude/`: skills, agents, rules, hooks    | **`claude-assets` skill**                                              |
+| The repository-notation statusline                         | **`statusline` skill**                                                 |
+| WIP snapshots onto `refs/wip`                              | **`wip` skill**                                                        |
+| Markdown list continuation and the Markdown keymaps        | **`markdown-continuation` skill**                                      |
+| Neovim and plugin documentation at the installed version   | **`nvim-help` skill**                                                  |
+| Workflows, composite actions, how a job reads a pin        | `repository-refactor/establishment/github.md`                          |
+| Filetype detection and dispatch                            | `repository-refactor/establishment/filetype.md`                        |
+| What belongs in a per-server file                          | `repository-refactor/establishment/lsp.md`                             |
+| The shared helpers and their annotation habits             | `repository-refactor/establishment/util.md`                            |
+| Writing a test, and what the registry files police         | `repository-refactor/establishment/tests.md`                           |
+| Tree-sitter queries and their layout                       | `repository-refactor/establishment/queries.md`                         |
+| `scripts/`, `types/`, `snippets/`, `.repo-metadata.jsonc`  | a rule in `repository-refactor/establishment/`, loaded on a read there |
 
 `README.md` holds the directory layout, the requirements and the gate commands.
 The skills load when their subsystem is touched and the rules load on a read of
@@ -76,8 +76,8 @@ Language servers use Neovim's **native** `vim.lsp.config` and `vim.lsp.enable`,
 one complete table per server in `lsp/` and everything shared in
 `lua/util/lsp.lua`. `nvim-lspconfig` is condemned, so a file supplies its own
 `cmd`, `filetypes` and root. This is worth stating here because a new server
-file can be written without reading an existing one, which is the one route that
-reaches no narrower file.
+file can be written without reading an existing one, which is the one route
+that reaches no narrower file.
 
 ## Conventions
 
@@ -93,12 +93,12 @@ reaches no narrower file.
 - **Indentation**: owned by `.editorconfig`, 4 spaces except 2 for `*.md` and
   `*.scm`, and Lua additionally by `luafmt`'s `max_line_width = 80`.
 - **Lua annotations vs. `luafmt`**: two habits exist because the formatter will
-  otherwise silently undo the annotation. `.claude/rules/util.md` states both
-  with their reasons, and they apply to Lua anywhere in the repository, not only
-  under `lua/util/`.
+  otherwise silently undo the annotation.
+  `repository-refactor/establishment/util.md` states both with their reasons,
+  and they apply to Lua anywhere in the repository, not only under `lua/util/`.
 - **Commit messages**: Conventional Commits, enforced by commitlint and husky.
-  Scope is optional and several can be joined with `/`, but nothing outside
-  the `scopes` in `.commitlintrc.mts` is accepted, **including a type name**:
+  Scope is optional and several can be joined with `/`, but nothing outside the
+  `scopes` in `.commitlintrc.mts` is accepted, **including a type name**:
   `docs(ci)` is rejected, since `ci` is a type rather than a scope.
   `header-max-length` caps the whole `type(scope): Subject` header at 50
   characters, so keep subjects short.
@@ -108,14 +108,15 @@ reaches no narrower file.
 ## Behaviours no gate covers
 
 Four things are asserted only as far as a headless process can reach, so a
-regression in them is silent and has to be looked at. All four were confirmed by
-hand in a live Neovim on 2026-09-27, which is what makes them a baseline rather
-than an open question; re-check the relevant one after touching it.
+regression in them is silent and has to be looked at. All four were confirmed
+by hand in a live Neovim on 2026-09-27, which is what makes them a baseline
+rather than an open question; re-check the relevant one after touching it.
 
 They are the statusline's colours and its truncation from the left, the
-`gitcommit` header overflow, `<leader>.` returning the same scratch buffer after
-a restart, and which-key's group labels. Each is described where it belongs: the
-**`statusline` skill**, `.claude/rules/filetype.md`, the **`specs` skill** and
-the **`generated-output` skill** respectively.
+`gitcommit` header overflow, `<leader>.` returning the same scratch buffer
+after a restart, and which-key's group labels. Each is described where it
+belongs: the **`statusline` skill**,
+`repository-refactor/establishment/filetype.md`, the **`specs` skill** and the
+**`generated-output` skill** respectively.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->
