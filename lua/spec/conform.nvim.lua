@@ -16,37 +16,38 @@
 --
 
 ---@module "lazy"
+---@module "conform"
 
 ---@type LazyPluginSpec
 local M = {
     "stevearc/conform.nvim",
     lazy = false,
-}
 
----@module "conform"
----@type conform.setupOpts
-M.opts = {
-    formatters_by_ft = {
-        yaml = { "prettier" },
-        -- Explicit, so format_on_save never falls back to remark_ls: its
-        -- formatter forces "*" bullets and mangles YAML frontmatter it
-        -- doesn't recognize.
-        markdown = { "prettier" },
-        toml     = { "tombi" },
-        python   = { "ruff_format" },
-        sh       = { "shfmt" },
-        sql      = { "sqlfluff" },
-        -- shfmt has no zsh dialect; shuck is the one formatter here that
-        -- understands zsh-specific syntax.
-        zsh = { "shuck" },
-    },
-    formatters = {},
-    format_on_save = {
-        timeout_ms = 500,
-        lsp_format = "fallback",
+    ---@type conform.setupOpts
+    opts = {
+        formatters = {},
     },
 }
 
+M.opts.format_on_save = {
+    timeout_ms = 500,
+    lsp_format = "fallback",
+}
+
+M.opts.formatters_by_ft     = {
+    yaml = { "prettier" },
+    -- Explicit, so format_on_save never falls back to remark_ls: its
+    -- formatter forces "*" bullets and mangles YAML frontmatter it
+    -- doesn't recognize.
+    markdown = { "prettier" },
+    toml     = { "tombi" },
+    python   = { "ruff_format" },
+    sh       = { "shfmt" },
+    sql      = { "sqlfluff" },
+    -- shfmt has no zsh dialect; shuck is the one formatter here that
+    -- understands zsh-specific syntax.
+    zsh = { "shuck" },
+}
 M.opts.formatters_by_ft.lua = function(bufnr)
     if vim.fs.root(bufnr, { ".luafmt.toml", "luafmt.toml" }) then
         return { "luafmt" }
@@ -68,6 +69,7 @@ local prettier_for = {
     json            = "prettier",
     jsonc           = "prettier_jsonc",
 }
+
 ---@type table<string, conform.FiletypeFormatter>
 local by_ft = M.opts.formatters_by_ft
 for ft, prettier in pairs(prettier_for) do
