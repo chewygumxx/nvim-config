@@ -56,7 +56,8 @@ planner's checkout of `main`: never write to it, and never merge or push.
   found, another stat, a failing case, a snapshot diff, a hook failure), stop
   and report it. Do not improvise a fix.**
 - Bash state does not persist between your tool calls. Each block stands alone;
-  run it from the worktree root.
+  run it from the worktree root. The blocks run under bash or zsh alike, which
+  is why `${base}` is braced: zsh reads `$base:l` as a lowercasing modifier.
 - Every commit runs `.husky/pre-commit`: formatters and linters over the staged
   files, then, because Lua is staged, the repository-wide LuaLS typecheck and
   the full test suite. Allow a 600000 ms timeout. Never pass `--no-verify`; if
@@ -1068,7 +1069,7 @@ local lua_checker = require("util.lua_checker")
 ---@type table<string, string[]>
 local M = {
 EOF
-    git show "$base:lua/spec/nvim-lint.lua" | sed -n '61,74p' | sed 's/^    //'
+    git show "${base}:lua/spec/nvim-lint.lua" | sed -n '61,74p' | sed 's/^    //'
     cat <<'EOF'
 }
 
@@ -1157,7 +1158,7 @@ base=$(cat /tmp/spec-fragments/base)
 --
 
 EOF
-    git show "$base:lua/spec/nvim-lint.lua" | sed -n '26,53p'
+    git show "${base}:lua/spec/nvim-lint.lua" | sed -n '26,53p'
     cat <<'EOF'
 
 ---@param lint lint
@@ -1166,7 +1167,7 @@ local M = function(lint)
     local yamllint = require("util.yamllint")
 
 EOF
-    git show "$base:lua/spec/nvim-lint.lua" | sed -n '77,274p'
+    git show "${base}:lua/spec/nvim-lint.lua" | sed -n '77,274p'
     cat <<'EOF'
 end
 
@@ -1258,7 +1259,7 @@ local M = function(lint)
     local yamllint = require("util.yamllint")
 
 EOF
-    git show "$base:lua/spec/nvim-lint.lua" | sed -n '276,303p'
+    git show "${base}:lua/spec/nvim-lint.lua" | sed -n '276,303p'
     cat <<'EOF'
 end
 
@@ -1350,7 +1351,7 @@ mkdir -p lua/spec/nvim-treesitter
 ---@type string[]
 local M = {
 EOF
-    git show "$base:lua/spec/nvim-treesitter.lua" | sed -n '76,315p'
+    git show "${base}:lua/spec/nvim-treesitter.lua" | sed -n '76,315p'
     cat <<'EOF'
 }
 
@@ -1437,12 +1438,12 @@ base=$(cat /tmp/spec-fragments/base)
 --
 
 EOF
-    git show "$base:lua/spec/nvim-treesitter.lua" | sed -n '27,30p'
+    git show "${base}:lua/spec/nvim-treesitter.lua" | sed -n '27,30p'
     cat <<'EOF'
 ---@type string[]
 local M = {
 EOF
-    git show "$base:lua/spec/nvim-treesitter.lua" | sed -n '32,72p'
+    git show "${base}:lua/spec/nvim-treesitter.lua" | sed -n '32,72p'
     cat <<'EOF'
 }
 
@@ -1536,7 +1537,7 @@ base=$(cat /tmp/spec-fragments/base)
 ---@return nil
 local M = function(ts, ignore_filetypes)
 EOF
-    git show "$base:lua/spec/nvim-treesitter.lua" | sed -n '351,442p' |
+    git show "${base}:lua/spec/nvim-treesitter.lua" | sed -n '351,442p' |
         sed 's|of spec/nvim-treesitter\.lua)|of lua/spec/nvim-treesitter/attach.lua)|'
     cat <<'EOF'
 end
@@ -1628,7 +1629,7 @@ mkdir -p lua/spec/snacks_nvim
 ---@type table
 local M = {
 EOF
-    git show "$base:lua/spec/snacks.nvim.lua" | sed -n '45,72p'
+    git show "${base}:lua/spec/snacks.nvim.lua" | sed -n '45,72p'
     cat <<'EOF'
 }
 
@@ -1715,7 +1716,7 @@ mkdir -p lua/spec/snacks_nvim
 ---@type table
 local M = {
 EOF
-    git show "$base:lua/spec/snacks.nvim.lua" | sed -n '101,234p'
+    git show "${base}:lua/spec/snacks.nvim.lua" | sed -n '101,234p'
     cat <<'EOF'
 }
 
@@ -1803,7 +1804,7 @@ mkdir -p lua/spec/snacks_nvim
 ---@type table
 local M = {
 EOF
-    git show "$base:lua/spec/snacks.nvim.lua" | sed -n '237,307p'
+    git show "${base}:lua/spec/snacks.nvim.lua" | sed -n '237,307p'
     cat <<'EOF'
 }
 
@@ -1899,9 +1900,13 @@ replace(
 EOF
 ```
 
-- [ ] **Step 2: Regenerate the documentation.** `VIMRUNTIME` must be exported
-      here, as for the typecheck: without it,
-      `docs/modules/lua.util.treesitter.md` drifts.
+- [ ] **Step 2: Regenerate the documentation**, with `VIMRUNTIME` exported as
+      for the typecheck. LuaLS's export is nondeterministic about one line of
+      `docs/modules/lua.util.treesitter.md`: on an unchanged tree it renders
+      `range = Range?` on some runs and the committed
+      `range = (Range2|Range4|Range6)?` on others. If that one-line change is
+      all it leaves there, restore the file with
+      `git checkout -- docs/modules/lua.util.treesitter.md` and note it.
 
 ```bash
 VIMRUNTIME=$(nvim --headless --clean -c 'lua io.stdout:write(vim.env.VIMRUNTIME or "")' -c 'qa!' 2>/dev/null)
@@ -2057,7 +2062,8 @@ errors over the 20 Lua files the branch adds or changes;
 `no problems found`; `Total number of cases: 831` and
 `Fails (0) and Notes (0)`; `1 untyped hint(s)`, the pre-existing one at
 `lua/util/treesitter.lua:325`; `doc/: 238 line(s), 69 keymap(s), 14
-command(s)` and `docs/: 88 page(s)`; and no `git status` output.
+command(s)` and `docs/: 88 page(s)`; and no `git status` output, apart from
+the `lua.util.treesitter.md` line Task 13 describes, restored the same way.
 
 ### DONE
 
