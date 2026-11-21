@@ -138,6 +138,12 @@ describe("spec fragment", function()
         return "[\"']" .. vim.pesc(module) .. "[\"']"
     end
 
+    it("finds the fragment directories", function()
+        -- The same guard as the spec directory's: the cases below are
+        -- generated per directory, so an empty glob would pass them all
+        eq(#dirs > 0, true)
+    end)
+
     for _, dir in ipairs(dirs) do
         local name = vim.fs.basename(dir)
 

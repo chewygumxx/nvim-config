@@ -34,54 +34,7 @@ M.opts.format_on_save = {
     lsp_format = "fallback",
 }
 
-M.opts.formatters_by_ft     = {
-    yaml = { "prettier" },
-    -- Explicit, so format_on_save never falls back to remark_ls: its
-    -- formatter forces "*" bullets and mangles YAML frontmatter it
-    -- doesn't recognize.
-    markdown = { "prettier" },
-    toml     = { "tombi" },
-    python   = { "ruff_format" },
-    sh       = { "shfmt" },
-    sql      = { "sqlfluff" },
-    -- shfmt has no zsh dialect; shuck is the one formatter here that
-    -- understands zsh-specific syntax.
-    zsh = { "shuck" },
-}
-M.opts.formatters_by_ft.lua = function(bufnr)
-    if vim.fs.root(bufnr, { ".luafmt.toml", "luafmt.toml" }) then
-        return { "luafmt" }
-    end
-    if vim.fs.root(bufnr, { ".stylua.toml", "stylua.toml" }) then
-        return { "stylua" }
-    end
-    return { "luafmt" }
-end
-
--- Biome or prettier, by the same rule `lsp/biome.lua` starts the server
--- by, so the formatter never disagrees with the diagnostics.
----@type table<string, string>
-local prettier_for = {
-    javascript      = "prettier",
-    javascriptreact = "prettier",
-    typescript      = "prettier",
-    typescriptreact = "prettier",
-    json            = "prettier",
-    jsonc           = "prettier_jsonc",
-}
-
----@type table<string, conform.FiletypeFormatter>
-local by_ft = M.opts.formatters_by_ft
-for ft, prettier in pairs(prettier_for) do
-    ---@param bufnr integer
-    ---@return string[]
-    by_ft[ft] = function(bufnr)
-        if require("util.biome").enabled(bufnr) then
-            return { "biome" }
-        end
-        return { prettier }
-    end
-end
+M.opts.formatters_by_ft = require("spec.conform_nvim.formatters_by_ft")
 
 -- Unlike prettier's "json" parser, "jsonc" honors `trailingComma` and
 -- defaults to "all".
