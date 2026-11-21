@@ -1,17 +1,10 @@
 ---
-ctime: 2026-11-21
-mtime: 2026-11-21
 spdx: GPL-3.0-only
 title: Spec fragments
 description: >-
   Design for splitting elaborate lazy.nvim plugin specs into per-key fragment
   modules beside the spec, applied to conform.nvim, nvim-lint, nvim-treesitter
   and snacks.nvim.
-tags:
-  - nvim
-  - lazy.nvim
-  - refactor
-  - design
 ---
 
 <!--
@@ -61,22 +54,17 @@ Each was read from the code at `1380274`, not assumed.
    evaluates each spec with `loadfile` and reads `spec.keys` only when it is a
    table. A `keys` that is a function, or that is required lazily, drops out of
    `doc/nvim-config.txt` without an error.
-4. **`lua/spec/**` is already one category.** `tests/test_coverage.lua` skips
-   `^lua/spec/`, `scripts/gendoc.lua` excludes `lua/spec/**`,
-   `.claude/rules/spec.md` is scoped to `lua/spec/**/*`, and the `case` patterns
-   in `.claude/hooks/run-tests.sh` and `.claude/hooks/stale-help.sh` match
-   subpaths, since `*` in a `case` pattern crosses `/`.
-5. **The existing spec cases do not recurse.** `tests/test_spec.lua` and
+4. **The existing spec cases do not recurse.** `tests/test_spec.lua` and
    `scripts/genhelp.lua` glob `lua/spec/*.lua`, so a fragment is invisible to
    every per-file case that exists today.
-6. **LuaLS follows `require`.** `.luarc.json` sets `runtime.path` to
+5. **LuaLS follows `require`.** `.luarc.json` sets `runtime.path` to
    `lua/?.lua` and `lua/?/init.lua` with `pathStrict`, so a fragment's
    annotated return type reaches the spec that requires it. The gate's library
    is `$VIMRUNTIME/lua` only, so a plugin's types come from `types/*.d.lua`.
-7. **Caching costs nothing.** `change_detection.enabled = false` in
+6. **Caching costs nothing.** `change_detection.enabled = false` in
    `lua/util/lazy.lua`, so `require` holding a fragment in `package.loaded` is
    never observable.
-8. **Specs can require fragments under test.** `scripts/minimal_init.lua` puts
+7. **Specs can require fragments under test.** `scripts/minimal_init.lua` puts
    the checkout on the runtimepath, so a spec's eager `require` of a fragment
    resolves in the suite and in `scripts/genhelp.lua` alike.
 
@@ -139,7 +127,7 @@ lua/spec/conform_nvim/           its fragments
    worth a file. For this refactor the per-spec lists below are authoritative,
    and the rule of thumb is for later specs.
 
-The two annotation habits in `.claude/rules/util.md` apply to fragments as they
+The two annotation habits in `repository-refactor/establishment/util.md` apply to fragments as they
 do to all Lua here: no inline `--[[@as T]]`, and no multi-line `---@type` shape.
 
 ## The split, per spec
@@ -229,7 +217,7 @@ directory or fragment, as the existing blocks do:
 
 ## Documentation
 
-- `.claude/rules/spec.md` gains the contract and the reasons it rests on, ie.
+- `repository-refactor/establishment/spec.md` gains the contract and the reasons it rests on, ie.
   constraints 1 to 3. This document does not replace it; it records the
   decision.
 - The `specs` skill's "Adding a spec" checklist gains the fragment items.
