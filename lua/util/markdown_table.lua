@@ -281,8 +281,9 @@ end
 ---
 --- Single-space cell padding, outer pipes on every line, and the delimiter
 --- row spaced exactly like a data row: this is prettier's own shape,
---- verified against its output, so the format-on-save at
---- `lua/spec/conform.nvim.lua:40` is a no-op on anything rendered here.
+--- verified against its output, so the format-on-save that
+--- `lua/spec/conform_nvim/formatters_by_ft.lua` routes to prettier is a
+--- no-op on anything rendered here.
 --- Diverging would mean every write silently undid this module's work.
 ---@param tbl cgxx.mdtable.Table
 ---@return string[] lines

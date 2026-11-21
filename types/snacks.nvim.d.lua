@@ -15,7 +15,7 @@
 -- from ~/.local/share/nvim/lazy. Only the top-level keys this repo
 -- actually sets are declared; snacks.Config's real per-module schema
 -- is far larger upstream. `snacks.dashboard.Item`/`Format.ctx` cover
--- only the fields lua/spec/snacks.nvim.lua's own dashboard `formats`
+-- only the fields lua/spec/snacks_nvim/dashboard.lua's `formats`
 -- callbacks actually read; upstream's real `Item` also carries a
 -- `[string]: any` catch-all (see that file's own comment).
 --

@@ -16,7 +16,7 @@
 -- `lint.try_lint.Opts` are transcribed from nvim-lint/lua/lint.lua;
 -- `lint` itself (the module's own local `M`) has no real upstream
 -- class name, so it's declared fresh here, covering only the fields
--- lua/spec/nvim-lint.lua actually touches.
+-- lua/spec/nvim-lint.lua and its fragments actually touch.
 --
 
 ---@meta

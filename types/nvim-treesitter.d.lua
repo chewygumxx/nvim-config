@@ -14,7 +14,7 @@
 -- InstallOptions types, so lua/spec/nvim-treesitter.lua still resolves
 -- once the plugin is pruned from ~/.local/share/nvim/lazy. Transcribed
 -- from nvim-treesitter/lua/nvim-treesitter/install.lua, covering only
--- the fields lua/spec/nvim-treesitter.lua actually touches.
+-- the fields lua/spec/nvim-treesitter.lua and its fragments touch.
 --
 
 ---@meta
