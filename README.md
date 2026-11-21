@@ -74,6 +74,7 @@ scripts/                 Headless entry points: test runner, typecheck sweeps
 docs/                    Generated LuaCATS reference; never edited by hand
 doc/                     Generated :help and its tags; never edited by hand
 spell/                   Compiled spell file
+repository-refactor/     Refactor designs, until the documentation layout settles
 .claude/                 Agent tooling: hooks, skills, rules, long-form reference
 ```
 
