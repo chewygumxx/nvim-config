@@ -20,8 +20,9 @@ tags:
 # `queries/` overrides and extensions
 
 **Most files in `queries/` omit `; extends`, so they fully replace the runtime
-query for their language.** The mise injections in `queries/toml/injections.scm`
-and `queries/bash/injections.scm` carry `; extends` to retain existing language
+query for their language.** The mise injections, `injections.scm` under
+`queries/toml/` and under `queries/{bash,javascript,python,zsh}/` for the
+`#MISE` and `#USAGE` comments, carry `; extends` to retain existing language
 injections. For an override, anything the bundled query provided
 has to be reproduced. `queries/comment/highlights.scm` does exactly that,
 copying nvim-treesitter's own captures with the provenance URL inline; deleting
