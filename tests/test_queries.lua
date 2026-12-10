@@ -67,7 +67,10 @@ local expected = {
 
     -- Mise injections add to the language's existing queries.
     ["queries/bash/injections.scm"] = { bundled = false, extends = true },
+    ["queries/javascript/injections.scm"] = { bundled = false, extends = true },
+    ["queries/python/injections.scm"] = { bundled = false, extends = true },
     ["queries/toml/injections.scm"] = { bundled = false, extends = true },
+    ["queries/zsh/injections.scm"] = { bundled = false, extends = true },
 
     ["queries/markdown/highlights.scm"] = { bundled = true, extends = false },
     ["queries/markdown_inline/highlights.scm"] = {
